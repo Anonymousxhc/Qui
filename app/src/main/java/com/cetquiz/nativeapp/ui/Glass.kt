@@ -122,11 +122,11 @@ fun GlassCard(
                     with(density) { 14.dp.toPx() },
                     with(density) { 14.dp.toPx() },
                     true,
-                    false
+                    true
                 )
             }
         },
-        highlight = { Highlight.Plain.copy(alpha = if (QuizTheme.isLight) 0.95f else 0.55f) },
+        highlight = { Highlight.Default.copy(alpha = if (QuizTheme.isLight) 0.95f else 0.55f) },
         shadow = {
             Shadow.Default.copy(
                 color = Color.Black.copy(if (QuizTheme.isLight) 0.12f else 0.32f)

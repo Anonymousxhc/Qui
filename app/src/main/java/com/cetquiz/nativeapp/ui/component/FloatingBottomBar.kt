@@ -236,7 +236,7 @@ fun FloatingBottomBar(
                         }
                     },
                     highlight = {
-                        Highlight.Plain.copy(alpha = if (isLiquidGlassEnabled) 1f else 0f)
+                        Highlight.Default.copy(alpha = if (isLiquidGlassEnabled) 1f else 0f)
                     },
                     shadow = {
                         Shadow.Default.copy(
@@ -283,7 +283,7 @@ fun FloatingBottomBar(
                             }
                         },
                         highlight = {
-                            Highlight.Plain.copy(alpha = if (isLiquidGlassEnabled) dampedDragAnimation.pressProgress else 0f)
+                            Highlight.Default.copy(alpha = if (isLiquidGlassEnabled) dampedDragAnimation.pressProgress else 0f)
                         },
                         onDrawSurface = { drawRect(containerColor) }
                     )
@@ -321,7 +321,7 @@ fun FloatingBottomBar(
                             }
                         },
                         highlight = {
-                            Highlight.Plain.copy(alpha = if (isLiquidGlassEnabled) dampedDragAnimation.pressProgress else 0f)
+                            Highlight.Default.copy(alpha = if (isLiquidGlassEnabled) dampedDragAnimation.pressProgress else 0f)
                         },
                         shadow = { Shadow(alpha = if (isLiquidGlassEnabled) dampedDragAnimation.pressProgress else 0f) },
                         innerShadow = {

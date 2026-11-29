@@ -31,9 +31,9 @@ Works fully offline.
 # APK: app/build/outputs/apk/debug/app-debug.apk
 ```
 
-Requires JDK 17 and Android SDK platform 35.
+Requires JDK 17, Gradle 9.6.1 and Android SDK platform 37.0. Uses the same AGP 9.3.1 / Kotlin 2.4.10 / Compose 2026 / backdrop 2.x stack as the QBM reference.
 
 ## Notes
 
-- minSdk 29 (RenderEffect/blur needs Android 10+; refraction is strongest on Android 13+).
+- minSdk 29; full chromatic refraction is strongest on Android 13+. Toggle it in the Info tab if needed.
 - Debug build is unsigned-with-debug-key, suitable for sideloading.

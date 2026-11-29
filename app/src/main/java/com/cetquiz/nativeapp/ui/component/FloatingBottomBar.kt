@@ -232,11 +232,11 @@ fun FloatingBottomBar(
                         if (isBackdropBlurEnabled) blur(8f.dp.toPx())
                         if (isLiquidGlassEnabled) {
                             vibrancy()
-                            lens(24f.dp.toPx(), 24f.dp.toPx())
+                            if (QuizTheme.refractionEnabled) lens(24f.dp.toPx(), 24f.dp.toPx())
                         }
                     },
                     highlight = {
-                        Highlight.Default.copy(alpha = if (isLiquidGlassEnabled) 1f else 0f)
+                        Highlight.Plain.copy(alpha = if (isLiquidGlassEnabled) 1f else 0f)
                     },
                     shadow = {
                         Shadow.Default.copy(
@@ -283,7 +283,7 @@ fun FloatingBottomBar(
                             }
                         },
                         highlight = {
-                            Highlight.Default.copy(alpha = if (isLiquidGlassEnabled) dampedDragAnimation.pressProgress else 0f)
+                            Highlight.Plain.copy(alpha = if (isLiquidGlassEnabled) dampedDragAnimation.pressProgress else 0f)
                         },
                         onDrawSurface = { drawRect(containerColor) }
                     )
@@ -315,13 +315,13 @@ fun FloatingBottomBar(
                         backdrop = rememberCombinedBackdrop(backdrop, tabsBackdrop),
                         shape = { BarCorner },
                         effects = {
-                            if (isLiquidGlassEnabled) {
+                            if (isLiquidGlassEnabled && QuizTheme.refractionEnabled) {
                                 val progress = dampedDragAnimation.pressProgress
                                 lens(10f.dp.toPx() * progress, 14f.dp.toPx() * progress, true, true)
                             }
                         },
                         highlight = {
-                            Highlight.Default.copy(alpha = if (isLiquidGlassEnabled) dampedDragAnimation.pressProgress else 0f)
+                            Highlight.Plain.copy(alpha = if (isLiquidGlassEnabled) dampedDragAnimation.pressProgress else 0f)
                         },
                         shadow = { Shadow(alpha = if (isLiquidGlassEnabled) dampedDragAnimation.pressProgress else 0f) },
                         innerShadow = {

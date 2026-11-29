@@ -44,6 +44,22 @@ fun InfoScreen(backdrop: Backdrop, testCount: Int, questionCount: Int) {
             )
             Text("बदलने के लिए टैप करें", style = MaterialTheme.typography.bodySmall, color = c.muted)
         }
+        GlassCard(
+            backdrop = backdrop,
+            modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
+            onClick = { QuizTheme.refractionEnabled = !QuizTheme.refractionEnabled }
+        ) {
+            Text(
+                "रिफ्रक्शन (प्रयोगात्मक): ${if (QuizTheme.refractionEnabled) "चालू" else "बंद"}",
+                fontWeight = FontWeight.SemiBold,
+                color = QuizTheme.colors.onBackground
+            )
+            Text(
+                "कुछ फ़ोनों पर यह GPU क्रैश कर सकता है — चालू केवल तभी करें जब ऐप स्थिर चले।",
+                style = MaterialTheme.typography.bodySmall,
+                color = QuizTheme.colors.muted
+            )
+        }
         Button(
             onClick = { QuizTheme.isLight = true },
             modifier = Modifier.padding(top = 12.dp)

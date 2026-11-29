@@ -9,6 +9,10 @@ import androidx.compose.ui.graphics.Color
 object QuizTheme {
     var isLight by mutableStateOf(true)
 
+    // Chromatic refraction uses AGSL runtime shaders, which crash the render
+    // thread on some vendor ROMs (e.g. ColorOS). Keep it opt-in.
+    var refractionEnabled by mutableStateOf(false)
+
     data class Palette(
         val background: Color,
         val surface: Color,

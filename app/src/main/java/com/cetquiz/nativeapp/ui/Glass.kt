@@ -22,6 +22,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.LocalDensity
@@ -50,32 +51,49 @@ fun LiquidBackground(content: @Composable (backdrop: Backdrop) -> Unit) {
     val b by drift.animateFloat(1f, 0f, infiniteRepeatable(tween(18000), RepeatMode.Reverse))
 
     Box(Modifier.fillMaxSize().layerBackdrop(backdrop)) {
+        // Radial gradients instead of GPU blur layers: same look, far less
+        // pressure on vendor render threads.
         Box(
             Modifier
                 .align(Alignment.TopStart)
                 .offset(x = (a * 60).dp, y = (a * 30).dp)
                 .size(280.dp)
-                .clip(CircleShape)
-                .background(Color(0xFFA78BFA).copy(if (QuizTheme.isLight) 0.42f else 0.24f))
-                .blur(70.dp)
+                .background(
+                    Brush.radialGradient(
+                        listOf(
+                            Color(0xFFA78BFA).copy(if (QuizTheme.isLight) 0.42f else 0.24f),
+                            Color.Transparent
+                        )
+                    )
+                )
         )
         Box(
             Modifier
                 .align(Alignment.TopEnd)
                 .offset(x = (b * -50).dp, y = (b * 80).dp)
                 .size(260.dp)
-                .clip(CircleShape)
-                .background(Color(0xFF67E8F9).copy(if (QuizTheme.isLight) 0.38f else 0.20f))
-                .blur(70.dp)
+                .background(
+                    Brush.radialGradient(
+                        listOf(
+                            Color(0xFF67E8F9).copy(if (QuizTheme.isLight) 0.38f else 0.20f),
+                            Color.Transparent
+                        )
+                    )
+                )
         )
         Box(
             Modifier
                 .align(Alignment.BottomCenter)
                 .offset(x = (a * -40).dp)
                 .size(300.dp)
-                .clip(CircleShape)
-                .background(Color(0xFFFB7185).copy(if (QuizTheme.isLight) 0.30f else 0.18f))
-                .blur(80.dp)
+                .background(
+                    Brush.radialGradient(
+                        listOf(
+                            Color(0xFFFB7185).copy(if (QuizTheme.isLight) 0.30f else 0.18f),
+                            Color.Transparent
+                        )
+                    )
+                )
         )
         content(backdrop)
     }
@@ -99,14 +117,16 @@ fun GlassCard(
         effects = {
             blur(with(density) { 12.dp.toPx() })
             vibrancy()
-            lens(
-                with(density) { 14.dp.toPx() },
-                with(density) { 14.dp.toPx() },
-                true,
-                true
-            )
+            if (QuizTheme.refractionEnabled) {
+                lens(
+                    with(density) { 14.dp.toPx() },
+                    with(density) { 14.dp.toPx() },
+                    true,
+                    false
+                )
+            }
         },
-        highlight = { Highlight.Default.copy(alpha = if (QuizTheme.isLight) 0.95f else 0.55f) },
+        highlight = { Highlight.Plain.copy(alpha = if (QuizTheme.isLight) 0.95f else 0.55f) },
         shadow = {
             Shadow.Default.copy(
                 color = Color.Black.copy(if (QuizTheme.isLight) 0.12f else 0.32f)

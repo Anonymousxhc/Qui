@@ -19,10 +19,9 @@ Works fully offline.
 ## Build with GitHub Actions
 
 1. Push this folder to a GitHub repository.
-2. Copy `WORKFLOW_BUILD.yml` to `.github/workflows/build.yml` in the repo (the
-   token used for the initial upload lacked GitHub's `workflow` scope, so the
-   workflow file could not be committed directly). After that, the workflow runs
-   on every push and on manual dispatch (`Run workflow`).
+2. The workflow `.github/workflows/build.yml` runs on every push and on manual
+   dispatch (`Run workflow`). (`WORKFLOW_BUILD.yml` at the repo root is a copy
+   kept for reference.)
 3. Download the `CET-Quiz-Native-APK` artifact and install the debug APK.
 
 ## Build locally

@@ -63,7 +63,7 @@ import com.kyant.backdrop.effects.vibrancy
 import com.kyant.backdrop.highlight.Highlight
 import com.kyant.backdrop.shadow.InnerShadow
 import com.kyant.backdrop.shadow.Shadow
-import dev.qcom.bandmenu.ui.component.animation.DampedDragAnimation
+import com.cetquiz.nativeapp.ui.component.animation.DampedDragAnimation
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
